@@ -506,7 +506,7 @@ h1 .sur{display:block;font:400 clamp(18px,1.5vw,22px)/1.3 var(--texte);letter-sp
 .badges i{font-style:normal}.badges small{gap:.27em}
 /* Téléphone (demande de Soren, 30/12) : premier écran = photo, titre, phrase, bouton. Les preuves viennent en défilant, dans le même rouge. Ne pas tout condenser. */
 @media(max-width:700px){
-  .ouverture{--preuves:330px;min-height:calc(100svh + var(--preuves));padding-top:104px;padding-bottom:0}
+  .ouverture{--preuves:clamp(210px,62vw,250px);min-height:calc(100svh + var(--preuves));padding-top:104px;padding-bottom:0}
   .ouverture .trait{display:none}
   .ouverture .photo{inset:0 0 auto;height:100svh}
   .ouverture .photo::after{background:linear-gradient(0deg,#3b0d14 12%,#3b0d14e0 32%,#3b0d1480 50%,#3b0d141a 70%,#3b0d1473 100%)}
@@ -523,4 +523,12 @@ h1 .sur{display:block;font:400 clamp(18px,1.5vw,22px)/1.3 var(--texte);letter-sp
   .ouverture{padding-top:92px}
   .ouverture h1{font-size:min(14vw,50px)}.ouverture h1 .sur{margin-bottom:8px}
   .ouverture .pied-ligne p{font-size:17px;line-height:1.35}
+}
+/* Téléphone : preuves sur deux lignes, 17 ans et 4,9/5 puis les prestations */
+@media(max-width:700px){
+  .ouverture .badges{--u:min(1vw,4.6px);flex-flow:row wrap;align-content:center;justify-content:center;gap:calc(var(--u)*7) calc(var(--u)*4)}
+  .ouverture .badges li{gap:calc(var(--u)*1.3)}.ouverture .badges li:nth-child(2){order:1}
+  .ouverture .badges li>svg{height:calc(var(--u)*11.4);width:calc(var(--u)*5.4)}
+  .ouverture .badges b{font-size:calc(var(--u)*6.1)}.ouverture .badges small{font-size:calc(var(--u)*4)}
+  .ouverture .badges .et{height:calc(var(--u)*3);width:calc(var(--u)*16);margin-left:calc(var(--u)*1.4)}
 }
