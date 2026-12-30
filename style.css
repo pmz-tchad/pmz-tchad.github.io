@@ -754,6 +754,7 @@ body[data-haut=sombre] .tete:not(.pose) .menu .rdv:hover{background:#fff;border-
 /* Le logo du menu se dessine à l'arrivée sur la page (avant : le grand logo de l'accueil) */
 @media(prefers-reduced-motion:no-preference){.tete .marque svg{animation:tracer 2.4s .25s cubic-bezier(.6,.05,.25,1) both}}
 .ecrans #titre-mot{text-wrap:wrap}
-@media(min-width:861px){body:has(.recolte) .tete:not(.pose) .marque{color:#fbeee8}}
+/* la photo commence sous le menu, pour qu'il reste lisible à toutes les largeurs */
+@media(min-width:861px){.recolte figure{margin-top:106px}}
 @media(max-width:860px){.ecrans #titre-mot{font-size:clamp(29px,9vw,44px)}.ecrans #envoyer-contact{position:static}}
 @media(max-width:860px) and (max-height:700px){.ecrans{padding-top:106px}}
