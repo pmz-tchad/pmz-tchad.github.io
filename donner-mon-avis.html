@@ -34,7 +34,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="img/icone-iphone.png"><link rel="manifest" href="manifest.json">
 <meta name="application-name" content="PMZ"><meta name="apple-mobile-web-app-title" content="PMZ">
 <link rel="preload" href="polices/bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="polices/jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=7a2b4dba">
+<link rel="stylesheet" href="style.css?v=3be45da8">
 </head>
 <body class="seul" data-haut="clair">
 
@@ -62,6 +62,19 @@
     <button class="retour" id="retour">← Retour</button>
     <p class="etape">[ Temps estimé : 32s ]</p>
     <h1 id="titre-mot" tabindex="-1"></h1>
+
+    
+    <div id="pas-satisfait" hidden>
+      <p>Nous sommes désolés. <span class="nc">Dites-nous</span> ce qui n’a pas été, pour que nous puissions trouver une solution avec vous.</p>
+      <div id="motifs" class="motifs" role="group" aria-label="Ce qui n’a pas été">
+        <button type="button" class="motif" aria-pressed="false">La qualité de la prestation</button>
+        <button type="button" class="motif" aria-pressed="false">L’attente</button>
+        <button type="button" class="motif" aria-pressed="false">Le personnel</button>
+        <button type="button" class="motif" aria-pressed="false">Le prix</button>
+        <button type="button" class="motif" aria-pressed="false">La propreté</button>
+        <button type="button" class="motif" aria-pressed="false" id="autre">Autre chose</button>
+      </div>
+    </div>
 
     <button class="choix" id="video" aria-expanded="false"><span aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="3.5" y="8.5" width="17" height="15" rx="1.5"/><path d="M20.5 14.5l8-4.5v12l-8-4.5"/></svg></span><b>Faire un avis vidéo</b></button>
     <div id="options-video" class="options" hidden>
@@ -112,7 +125,7 @@
     <a class="choix centre" id="google" target="_blank" rel="noopener" hidden><b>Mettre aussi un avis sur Google</b></a>
   </section>
 </div></div>
-<script src="avis-config.js?v=44978b0a"></script><script src="avis-envoi.js?v=5672d729"></script><script src="avis-app.js?v=410c362b"></script>
+<script src="avis-config.js?v=44978b0a"></script><script src="avis-envoi.js?v=5672d729"></script><script src="avis-app.js?v=8190769e"></script>
 </main>
 
 

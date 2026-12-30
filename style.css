@@ -766,3 +766,13 @@ body[data-haut=sombre] .tete:not(.pose) .menu .rdv:hover{background:#fff;border-
 .seul .tete{position:absolute;justify-content:center;padding-block:20px;color:var(--encre)}.seul .tete::before{display:none}.seul .tete .marque svg{width:78px}
 @media(max-width:860px){.seul .recolte{min-height:100svh}.seul .ecrans button.envoyer{width:100%;bottom:20px}}
 .pied .lignes{margin:14px 0 6px;max-width:34ch;font-size:17px;line-height:1.4;color:#cfaea5}
+/* Page d'avis : motifs de « Pas satisfait » */
+.ecrans #pas-satisfait{display:flex;flex-direction:column;gap:20px;font-size:19px;line-height:1.5}
+.ecrans .motifs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ecrans .motif{min-height:64px;padding:8px 18px;border:1px solid #3b0d1459;background:#fbf8f6;color:var(--laque);font:500 18px/1.25 var(--texte);text-align:left;cursor:pointer;transition:background .3s,color .3s}
+.ecrans .motif[aria-pressed=true]{background:var(--laque);border-color:var(--laque);color:#fbeee8}
+.ecrans #motifs+textarea{margin-top:-10px}
+@media(hover:hover){.ecrans .motif:not([aria-pressed=true]):hover{border-color:var(--laque)}}
+@media(max-width:860px){.ecrans #pas-satisfait{gap:16px;font-size:18px;line-height:1.45}.ecrans .motif{min-height:58px;padding:7px 14px;font-size:17px}}
+.ecrans #ecran-mot:has(#pas-satisfait:not([hidden])) #envoyer{position:static}
+.ecrans #ecran-mot:has(#pas-satisfait:not([hidden])) h1{margin-bottom:4px}

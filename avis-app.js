@@ -33,7 +33,9 @@ for (const b of document.querySelectorAll(".visage")) {
   b.addEventListener("click", () => {
     note = Number(b.dataset.note);
     envoyer("note", { note });
-    $("titre-mot").textContent = note === 1 ? "Désolé. Dites-nous le problème." : "Partagez-nous votre avis";
+    $("titre-mot").textContent = note === 1 ? "Aidez-nous à arranger ça" : "Partagez-nous votre avis";
+    $("pas-satisfait").hidden = note !== 1;
+    envoyerTexte(); // retour en arrière puis « Super » : les motifs déjà partis sont retirés
     aller("ecran-mot");
   });
 }
@@ -158,17 +160,50 @@ $("effacer-media").addEventListener("click", () => {
 // Écrire : envoi dès que le client s'arrête ou quitte la case.
 function envoyerTexte(rapide) {
   clearTimeout(attente);
-  const texte = $("texte").value.trim();
-  if (texte === texteEnvoye) return;
+  const texte = texteComplet();
+  // Page quittée : on renvoie tout, au cas où le dernier envoi attendait encore son tour.
+  if (texte === texteEnvoye && !(rapide && texte)) return;
   texteEnvoye = texte;
   envoyer("texte", { texte }, rapide);
 }
 
-$("ecrire").addEventListener("click", () => {
+// Motifs de « Pas satisfait » : écrits au début de la colonne « Message écrit », entre crochets.
+function texteComplet() {
+  const motifs = note === 1
+    ? [...document.querySelectorAll('.motif[aria-pressed="true"]')].map((b) => b.textContent.trim()).join(", ")
+    : "";
+  return [motifs && `[${motifs}]`, $("texte").value.trim()].filter(Boolean).join(" ").slice(0, 1000);
+}
+
+// La case pour écrire s'ouvre juste sous ce que le client vient de toucher.
+function ouvrirTexte(sous) {
+  sous.after($("texte"));
   $("ecrire").hidden = true;
   $("texte").hidden = false;
-  $("texte").focus();
-});
+  $("texte").focus({ preventScroll: true });
+  $("texte").scrollIntoView({ block: "center" });
+}
+
+for (const b of document.querySelectorAll(".motif")) {
+  b.addEventListener("click", () => {
+    const choisi = b.getAttribute("aria-pressed") !== "true";
+    b.setAttribute("aria-pressed", String(choisi));
+    if (b.id === "autre") {
+      if (choisi) ouvrirTexte($("motifs"));
+      else if (!$("texte").value.trim()) {
+        $("ecrire").after($("texte"));
+        $("texte").hidden = true;
+        $("ecrire").hidden = false;
+      }
+    }
+    // Un seul toucher suffit : part tout de suite, et arrive même si la page est fermée juste après.
+    clearTimeout(attente);
+    const texte = (texteEnvoye = texteComplet());
+    planifier("texte", () => poster({ champ: "texte", texte }, true));
+  });
+}
+
+$("ecrire").addEventListener("click", () => ouvrirTexte($("ecrire")));
 $("texte").addEventListener("input", () => {
   majAccord();
   clearTimeout(attente);
