@@ -631,3 +631,4 @@ h1 .sur{display:block;font:400 clamp(18px,1.5vw,22px)/1.3 var(--texte);letter-sp
 body[data-haut=sombre] .tete:not(.pose) .menu .rdv:hover{background:#fff;border-color:#fff;color:var(--laque)}
 @media(max-height:700px){.volet{padding-block:16px 18px;gap:12px}.volet nav a{font-size:28px;padding:5px 0}.volet .bas .btn{min-height:50px}.volet .joindre{margin-top:16px}.volet .autres{margin-top:6px}.volet .bas .joindre .autres a{padding:5px 0}}
 .questions a{text-underline-offset:4px;text-decoration-thickness:1px}
+.questions p .btn{display:flex;width:fit-content;margin-top:22px;text-decoration:none}
