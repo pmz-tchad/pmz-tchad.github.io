@@ -188,6 +188,7 @@ for (const b of document.querySelectorAll(".motif")) {
   b.addEventListener("click", () => {
     const choisi = b.getAttribute("aria-pressed") !== "true";
     b.setAttribute("aria-pressed", String(choisi));
+    $("bloc-rappel").hidden = false;
     if (b.id === "autre") {
       if (choisi) ouvrirTexte($("motifs"));
       else if (!$("texte").value.trim()) {
@@ -204,6 +205,16 @@ for (const b of document.querySelectorAll(".motif")) {
 }
 
 $("ecrire").addEventListener("click", () => ouvrirTexte($("ecrire")));
+
+// Numéro du client pas satisfait : recopié dans les coordonnées, il part avec elles et n'est pas redemandé.
+$("rappel").addEventListener("input", () => {
+  $("rappel").removeAttribute("aria-invalid");
+  $("message").textContent = "";
+  $("contact").elements.tel.value = $("rappel").value;
+  clearTimeout(attenteContact);
+  attenteContact = setTimeout(envoyerContact, 1000);
+});
+$("rappel").addEventListener("change", () => envoyerContact());
 $("texte").addEventListener("input", () => {
   majAccord();
   clearTimeout(attente);
@@ -234,6 +245,14 @@ async function terminer(bouton, message, suite) {
 
 // Passage immédiat : les envois continuent en arrière-plan, le dernier bouton les attend.
 $("envoyer").addEventListener("click", () => {
+  if (note === 1 && !REGLES.tel[0]($("rappel").value)) {
+    $("bloc-rappel").hidden = false;
+    $("rappel").setAttribute("aria-invalid", "true");
+    $("message").textContent = "Écrivez votre numéro de téléphone pour que nous puissions vous rappeler.";
+    $("rappel").focus({ preventScroll: true });
+    $("rappel").scrollIntoView({ block: "center" });
+    return;
+  }
   envoyerTexte();
   // Case cochée d'avance : l'accord n'est noté que si le client l'a eue sous les yeux en envoyant son avis.
   if (!$("accord").hidden) envoyer("accord", { public: $("public").checked });
