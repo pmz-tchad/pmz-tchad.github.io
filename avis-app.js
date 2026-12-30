@@ -262,7 +262,7 @@ $("envoyer").addEventListener("click", () => {
 });
 
 function merci() {
-  $("texte-merci").textContent = note === 1 ? "Nous allons faire mieux." : "À très bientôt.";
+  $("texte-merci").textContent = note === 1 ? "Nous allons faire de notre mieux pour vous satisfaire." : "À très bientôt.";
   // Règle Google : le même bouton pour tout le monde, quelle que soit la note.
   if (CONFIG.google) {
     $("google").href = CONFIG.google;
