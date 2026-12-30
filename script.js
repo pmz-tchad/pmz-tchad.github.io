@@ -113,3 +113,11 @@ if(f){
   maj();
 }
 }
+
+// Le logo du pied de page se dessine quand on y arrive
+{ const l=document.querySelector('.pied .signe');
+  if(l&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    l.classList.add('attend');
+    new IntersectionObserver((es,o)=>es.forEach(e=>{ if(e.isIntersecting){ o.disconnect(); l.classList.replace('attend','dessine') } }),{threshold:.2}).observe(l.parentElement);
+  }
+}
