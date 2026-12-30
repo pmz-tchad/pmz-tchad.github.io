@@ -33,8 +33,9 @@ for (const b of document.querySelectorAll(".visage")) {
   b.addEventListener("click", () => {
     note = Number(b.dataset.note);
     envoyer("note", { note });
-    $("titre-mot").textContent = note === 1 ? "Aidez-nous à arranger ça" : "Partagez-nous votre avis";
+    $("titre-mot").textContent = note === 1 ? "Vous méritiez mieux" : "Partagez-nous votre avis";
     $("pas-satisfait").hidden = note !== 1;
+    $("ecran-mot").classList.toggle("decu", note === 1); // cache la vidéo et l'avis écrit
     envoyerTexte(); // retour en arrière puis « Super » : les motifs déjà partis sont retirés
     aller("ecran-mot");
   });
@@ -170,7 +171,7 @@ function envoyerTexte(rapide) {
 // Motifs de « Pas satisfait » : écrits au début de la colonne « Message écrit », entre crochets.
 function texteComplet() {
   const motifs = note === 1
-    ? [...document.querySelectorAll('.motif[aria-pressed="true"]')].map((b) => b.textContent.trim()).join(", ")
+    ? [...document.querySelectorAll('.motif[aria-pressed="true"]')].map((b) => b.querySelector("b").textContent).join(", ")
     : "";
   return [motifs && `[${motifs}]`, $("texte").value.trim()].filter(Boolean).join(" ").slice(0, 1000);
 }

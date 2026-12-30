@@ -779,3 +779,6 @@ body[data-haut=sombre] .tete:not(.pose) .menu .rdv:hover{background:#fff;border-
 .ecrans .bloc-rappel{display:flex;flex-direction:column;gap:18px;margin-bottom:10px}
 .ecrans .bloc-rappel input{display:block;width:100%;height:54px;padding:0;border:0;border-bottom:1px solid var(--laque);border-radius:0;background:none;color:var(--encre);font:400 20px var(--texte);color-scheme:light}
 .ecrans .bloc-rappel input[aria-invalid=true]{border-bottom:3px solid #a3121f}
+.ecrans .motif{display:flex;align-items:center;gap:14px}.ecrans .motif span{flex:none;width:28px}.ecrans .motif b{font-weight:500}
+.decu #video,.decu #options-video,.decu #ecrire{display:none!important}
+@media(max-width:860px){.ecrans .motif{gap:10px;padding-inline:12px;min-height:64px}.ecrans .motif span{width:25px}}
