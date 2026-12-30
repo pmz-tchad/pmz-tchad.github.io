@@ -20,12 +20,6 @@ $$('[data-fin]').forEach(o=>{ if(new Date()>new Date(o.dataset.fin+'T23:59:59'))
 const bulle=$('.bulle'); let vu; try{vu=sessionStorage.getItem('pmz-bulle')}catch{}
 if(bulle&&!vu){ const dire=()=>{ if(scrollY<innerHeight*.7)return; removeEventListener('scroll',dire); try{sessionStorage.setItem('pmz-bulle',1)}catch{} bulle.classList.add('dit'); setTimeout(()=>bulle.classList.remove('dit'),4200) }; addEventListener('scroll',dire,{passive:true}) }
 
-// Téléphone : la bulle se tient à côté du bouton tant que les badges sont dessous, puis reprend sa place en bas
-{ const b=$('.ouverture .btn'), g=$('.ouverture .badges'), tel=matchMedia('(max-width:700px)');
-  if(bulle&&b&&g){ const place=()=>{ const r=b.getBoundingClientRect(), h=bulle.offsetHeight, bas=!tel.matches||g.getBoundingClientRect().bottom<innerHeight-34-h;
-    bulle.classList.toggle('descend',bas); if(!bas)bulle.classList.remove('dit'); bulle.style.setProperty('--monte',(bas?0:Math.max(0,innerHeight-r.top-r.height/2-h/2-27))+'px') };
-    place(); addEventListener('scroll',place,{passive:true}); addEventListener('resize',place); addEventListener('load',place); document.fonts?.ready.then(place) } }
-
 // Carrousels : flèches, clavier, doigt, et glisser à la souris
 $$('[data-rail]').forEach(z=>{
   const r=$('.rail',z), it=[...r.children], n=$('[data-n]',z); let i=0;
