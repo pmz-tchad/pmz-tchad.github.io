@@ -527,7 +527,7 @@ h1 .sur{display:block;font:400 clamp(18px,1.5vw,22px)/1.3 var(--texte);letter-sp
 /* Téléphone : preuves sur deux lignes, 17 ans et 4,9/5 puis les prestations */
 @media(max-width:700px){
   .ouverture .badges{--u:min(1vw,4.6px);flex-flow:row wrap;align-content:center;justify-content:center;gap:calc(var(--u)*7) calc(var(--u)*4)}
-  .ouverture .badges li{gap:calc(var(--u)*1.3)}.ouverture .badges li:nth-child(3){order:1}
+  .ouverture .badges li{gap:calc(var(--u)*1.3)}.ouverture .badges li:nth-child(2){order:1}
   .ouverture .badges li>svg{height:calc(var(--u)*11.4);width:calc(var(--u)*5.4)}
   .ouverture .badges b{font-size:calc(var(--u)*6.1)}.ouverture .badges small{font-size:calc(var(--u)*4)}
   .ouverture .badges .et{height:calc(var(--u)*3);width:calc(var(--u)*16);margin-left:calc(var(--u)*1.4)}
@@ -650,7 +650,7 @@ body[data-haut=sombre] .tete:not(.pose) .menu .rdv:hover{background:#fff;border-
   }
   /* Au défilement */
   @supports(animation-timeline:view()){
-    main .bloc:not(.entete) h2,.maison h2{animation:lever linear both;animation-timeline:view();animation-range:entry 0% entry 220%}
+    main .bloc:not(.entete) h2,.maison h2{animation:lever linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
     .bloc>.repere::before,.bloc>div>.repere::before,.maison .repere::before{transform-origin:0 50%;animation:filet linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
     .maison figure{animation:rideau linear both;animation-timeline:view();animation-range:entry 5% entry 75%}
     .fiche .cadre,.grande .cadre{animation:monter linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
@@ -666,4 +666,49 @@ body[data-haut=sombre] .tete:not(.pose) .menu .rdv:hover{background:#fff;border-
       .badges .et{animation-duration:auto;animation-delay:0s;animation-timeline:view();animation-range:entry 100% cover 34%}
     }
   }
+}
+
+/* N°1 : une ligne à la fin du bloc rouge, entre deux traits or */
+.preuves{width:fit-content;max-width:100%}.preuves .numero-un{max-width:none}
+.numero-un{display:flex;align-items:center;gap:18px;margin:clamp(14px,1.8vw,26px) 0 0;font-size:17px;line-height:1.3;color:#f0d9cd;white-space:nowrap}
+.numero-un::before,.numero-un::after{content:"";flex:1;height:1px;background:#e2bd8f}
+@media(max-width:700px){
+  .preuves{display:contents}
+  .ouverture{min-height:calc(100svh + var(--preuves) + 58px)}
+  .ouverture .numero-un{flex:none;margin:0;padding-bottom:36px;gap:14px;font-size:17px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .numero-un::before,.numero-un::after{animation:tirer 1.4s 1.3s var(--douce) both}
+  .numero-un::before{transform-origin:100% 50%}.numero-un::after{transform-origin:0 50%}
+  @keyframes tirer{from{transform:scaleX(0)}}
+  @supports(animation-timeline:view()){@media(max-width:700px){.numero-un::before,.numero-un::after{animation-duration:auto;animation-delay:0s;animation-timeline:view();animation-range:entry 100% cover 30%}}}
+}
+.entete:not(.laque) .sur{color:#8a3b34}
+@media(min-width:701px){
+  .ouverture h1{font-size:min(10.6vw,calc(var(--h)*.146))}
+  .ouverture .badges{margin-top:clamp(14px,calc(var(--h)*.03),34px)}
+  .ouverture .numero-un{margin-top:clamp(8px,calc(var(--h)*.017),20px)}
+}
+
+/* Carte des soins : chaque soin est une carte avec un vrai bouton (Soren, 30/12/2026 : on doit voir tout de suite que ça se touche) */
+.rayon ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.rayon li{display:grid}
+.soin,.soin[aria-pressed=true]{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto;gap:12px 18px;padding:20px 20px 20px 24px;background:var(--platre);border:1px solid #a8706a59;box-shadow:0 10px 22px -16px #22070b80;transition:background .35s,color .35s,border-color .35s,box-shadow .35s,translate .35s var(--douce)}
+.soin .prix{grid-area:2/1;font-size:19px}
+.soin>span:first-child{align-self:start}
+.choisir{grid-area:1/2/3/3;align-self:center;display:grid;background:var(--laque);color:#fbeee8;font-weight:500;font-size:17px;transition:background .35s,color .35s}
+.choisir>span{grid-area:1/1;display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 20px}
+.choisir>span:last-child{visibility:hidden}
+.choisir svg{width:14px;fill:none;stroke:currentColor;stroke-width:1.8}
+.soin[aria-pressed=true]{background:var(--laque);border-color:var(--laque);color:#fbeee8}
+.soin[aria-pressed=true] small{color:#e9cfc4}
+.soin[aria-pressed=true] .choisir{background:var(--poudre);color:var(--laque)}
+.soin[aria-pressed=true] .choisir>span:first-child{visibility:hidden}.soin[aria-pressed=true] .choisir>span:last-child{visibility:visible}
+.soin:active{translate:0 2px;box-shadow:none}
+@media(hover:hover){.soin:hover{translate:0 -3px;border-color:var(--laque);box-shadow:0 18px 30px -18px #22070b99}.soin:hover .choisir{background:var(--nuit)}.soin[aria-pressed=true]:hover .choisir{background:#fff}}
+@media(max-width:1240px){.rayon ul{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+  .rayon ul{gap:12px}
+  .soin,.soin[aria-pressed=true]{padding:17px 16px 17px 18px;gap:8px 12px}
+  .soin b{font-size:19px}.soin .prix{font-size:18px}.choisir{font-size:16px}.choisir>span{padding:0 15px}
 }
