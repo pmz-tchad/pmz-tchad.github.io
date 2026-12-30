@@ -527,7 +527,7 @@ h1 .sur{display:block;font:400 clamp(18px,1.5vw,22px)/1.3 var(--texte);letter-sp
 /* Téléphone : preuves sur deux lignes, 17 ans et 4,9/5 puis les prestations */
 @media(max-width:700px){
   .ouverture .badges{--u:min(1vw,4.6px);flex-flow:row wrap;align-content:center;justify-content:center;gap:calc(var(--u)*7) calc(var(--u)*4)}
-  .ouverture .badges li{gap:calc(var(--u)*1.3)}.ouverture .badges li:nth-child(2){order:1}
+  .ouverture .badges li{gap:calc(var(--u)*1.3)}.ouverture .badges li:nth-child(3){order:1}
   .ouverture .badges li>svg{height:calc(var(--u)*11.4);width:calc(var(--u)*5.4)}
   .ouverture .badges b{font-size:calc(var(--u)*6.1)}.ouverture .badges small{font-size:calc(var(--u)*4)}
   .ouverture .badges .et{height:calc(var(--u)*3);width:calc(var(--u)*16);margin-left:calc(var(--u)*1.4)}
@@ -632,3 +632,38 @@ body[data-haut=sombre] .tete:not(.pose) .menu .rdv:hover{background:#fff;border-
 @media(max-height:700px){.volet{padding-block:16px 18px;gap:12px}.volet nav a{font-size:28px;padding:5px 0}.volet .bas .btn{min-height:50px}.volet .joindre{margin-top:16px}.volet .autres{margin-top:6px}.volet .bas .joindre .autres a{padding:5px 0}}
 .questions a{text-underline-offset:4px;text-decoration-thickness:1px}
 .questions p .btn{display:flex;width:fit-content;margin-top:22px;text-decoration:none}
+
+/* Animations (30/12/2026) : tout en CSS, le texte est toujours dans la page. Sans prise en charge ou en mode « animations réduites », tout s'affiche directement. */
+@media(prefers-reduced-motion:no-preference){
+  /* Lauriers qui s'ouvrent, étoiles qui se remplissent */
+  .badges li>svg path{transform-box:view-box}
+  .badges .g,.badges .d{transform-origin:50% 100%;animation:laurier 1.3s var(--douce) both;animation-delay:calc(.5s + var(--i,0)*.16s)}
+  .badges li:nth-child(2){--i:1}.badges li:nth-child(3){--i:2}.badges li:nth-child(4){--i:3}
+  .badges .et{animation:remplir 1.1s 1.2s cubic-bezier(.5,.1,.3,1) both}
+  @keyframes laurier{from{transform:rotate(38deg) scale(.7);opacity:0}}
+  @keyframes remplir{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+  /* Réponses de la FAQ qui se déplient */
+  @supports(interpolate-size:allow-keywords){
+    .questions{interpolate-size:allow-keywords}
+    .questions details::details-content{height:0;overflow:clip;opacity:0;transition:height .5s var(--douce),opacity .4s,content-visibility .5s allow-discrete}
+    .questions details[open]::details-content{height:auto;opacity:1}
+  }
+  /* Au défilement */
+  @supports(animation-timeline:view()){
+    main .bloc:not(.entete) h2,.maison h2{animation:lever linear both;animation-timeline:view();animation-range:entry 0% entry 220%}
+    .bloc>.repere::before,.bloc>div>.repere::before,.maison .repere::before{transform-origin:0 50%;animation:filet linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+    .maison figure{animation:rideau linear both;animation-timeline:view();animation-range:entry 5% entry 75%}
+    .fiche .cadre,.grande .cadre{animation:monter linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+    .hotels li{animation:allumer linear both;animation-timeline:view();animation-range:entry 0% cover 22%}
+    @keyframes lever{from{clip-path:inset(0 -5% 100% -5%);translate:0 .55em}to{clip-path:inset(-20% -5% -25% -5%);translate:0 0}}
+    @keyframes filet{from{transform:scaleX(0)}}
+    @keyframes rideau{from{clip-path:inset(14% 11%)}to{clip-path:inset(0)}}
+    @keyframes monter{from{translate:0 44px;opacity:.35}}
+    @keyframes allumer{from{opacity:.12;translate:0 14px}}
+    /* Téléphone : les preuves arrivent en défilant */
+    @media(max-width:700px){
+      .badges .g,.badges .d{animation-duration:auto;animation-delay:0s;animation-timeline:view();animation-range:entry 20% entry 190%}
+      .badges .et{animation-duration:auto;animation-delay:0s;animation-timeline:view();animation-range:entry 100% cover 34%}
+    }
+  }
+}
